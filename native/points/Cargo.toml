@@ -1,0 +1,20 @@
+[package]
+name = "points"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Makes what the graphics card reads out of the nodes of COPC files and Potree octrees, in the demo's workers."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+laz = { version = "=0.14.0", default-features = false }
+brotli-decompressor = { version = "=6.2.0", default-features = false, features = ["std", "unsafe"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

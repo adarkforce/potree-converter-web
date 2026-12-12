@@ -1,0 +1,50 @@
+diff --git a/source/rendering/edl-pass.ts b/source/rendering/edl-pass.ts
+--- a/source/rendering/edl-pass.ts
++++ b/source/rendering/edl-pass.ts
+@@ -1,5 +1,6 @@
+ import {
+     Camera,
++    DepthTexture,
+     FloatType,
+     HalfFloatType,
+     NearestFilter,
+@@ -79,6 +80,8 @@
+         );
+         const hasColorBufferHalfFloat = Boolean(gl.getExtension('EXT_color_buffer_half_float'));
+ 
++        // With reversed depth (EXT_clip_control), depth in 32-bit floats keeps far surfaces apart; 24 bits do not.
++        const reversed = (renderer.capabilities as { reversedDepthBuffer?: boolean }).reversedDepthBuffer === true;
+         let desiredType: any = UnsignedByteType;
+         if (isWebGL2 && hasColorBufferFloat) {
+             desiredType = FloatType;
+@@ -86,7 +89,7 @@
+             desiredType = HalfFloatType;
+         }
+ 
+-        if (this.rtEDL.texture.type !== desiredType) {
++        if (this.rtEDL.texture.type !== desiredType || reversed) {
+             const w = this.rtEDL.width;
+             const h = this.rtEDL.height;
+             this.rtEDL.dispose();
+@@ -98,6 +101,7 @@
+                 depthBuffer: true,
+             });
+             this.rtEDL.texture.generateMipmaps = false;
++            if (reversed) this.rtEDL.depthTexture = new DepthTexture(w, h, FloatType);
+         }
+     }
+ 
+diff --git a/source/potree.ts b/source/potree.ts
+--- a/source/potree.ts
++++ b/source/potree.ts
+@@ -472,7 +472,9 @@
+ 					.multiply(camera.projectionMatrix)
+ 					.multiply(inverseViewMatrix)
+ 					.multiply(worldMatrix);
+-				frustums.push(new Frustum().setFromProjectionMatrix(frustumMatrix));
++				// With reversed depth the far plane is where the projection's depth is 0. 2000 is three's WebGLCoordinateSystem,
++				// which the three this is built with does not export.
++				frustums.push((new Frustum() as any).setFromProjectionMatrix(frustumMatrix, 2000, (camera as any).reversedDepth === true));
+ 
+ 				// Camera position in object space
+ 				inverseWorldMatrix.copy(worldMatrix).invert();

@@ -1,0 +1,37 @@
+{
+  "name": "potree-converter-web-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/converter",
+    "app"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build -w potree-converter-web && npm run build -w app",
+    "dev": "npm run build -w potree-converter-web && npm run dev -w app",
+    "preview": "npm run preview -w app",
+    "typecheck": "npm run typecheck -w potree-converter-web && npm run typecheck -w app && tsc -p tsconfig.json",
+    "test": "node scripts/mark-converter.mjs --check && vitest run",
+    "test:mutation": "stryker run",
+    "check": "npm run typecheck && prettier --check . && npm test",
+    "test:e2e": "playwright test",
+    "test:safari": "node e2e/safari/smoke.mjs",
+    "build:wasm": "bash scripts/build-wasm.sh",
+    "build:native": "cmake -S native -B build/native -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build/native",
+    "clean": "rm -rf packages/converter/dist app/dist test-results playwright-report",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
+    "@types/node": "^22.20.7",
+    "prettier": "3.10.2",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.3",
+    "vitest": "5.0.5"
+  }
+}

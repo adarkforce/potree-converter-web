@@ -1,0 +1,21 @@
+{
+  "name": "app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "meshoptimizer": "^1.3.0",
+    "potree-converter-web": "0.1.0",
+    "potree-core": "file:vendor/potree-core-4ee4189-colours.tgz",
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "@types/three": "^0.183.1",
+    "laz-perf": "^0.0.7"
+  }
+}

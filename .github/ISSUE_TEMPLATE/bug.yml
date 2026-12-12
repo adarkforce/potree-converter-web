@@ -1,0 +1,30 @@
+name: Bug
+description: Something converts or shows wrongly, or fails.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations: { required: true }
+  - type: textarea
+    id: file
+    attributes:
+      label: The file
+      description: A link to it, or its LAS version, point format and number of points. A small file that shows the problem helps most.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      placeholder: Chrome 158, macOS 26
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Package version, or "the demo"
+    validations: { required: true }
+  - type: textarea
+    id: support
+    attributes:
+      label: The result of checkSupport(), and the browser console
+      render: text

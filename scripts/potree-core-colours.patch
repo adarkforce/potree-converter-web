@@ -1,0 +1,52 @@
+diff --git a/source/loading2/brotli-decoder.worker.js b/source/loading2/brotli-decoder.worker.js
+index a2aa5f8..8da343a 100644
+--- a/source/loading2/brotli-decoder.worker.js
++++ b/source/loading2/brotli-decoder.worker.js
+@@ -281,6 +281,8 @@ onmessage = function(event)
+ 
+ 			// let tStart = performance.now();
+ 
++			// 16 bits in the whole cloud, or in none of it: a dark point has small values too.
++			const wide = [pointAttribute.range?.[1]].flat().some((most) => most > 255);
+ 			for (let j = 0; j < numPoints; j++) 
+ 			{
+ 
+@@ -308,9 +310,9 @@ onmessage = function(event)
+ 				// let b = dealign24b(mc0 >> 2) | (dealign24b(mc1 >> 2) << 8);
+ 
+ 
+-				colors[4 * j + 0] = r > 255 ? r / 256 : r;
+-				colors[4 * j + 1] = g > 255 ? g / 256 : g;
+-				colors[4 * j + 2] = b > 255 ? b / 256 : b;
++				colors[4 * j + 0] = wide || r > 255 ? r / 256 : r;
++				colors[4 * j + 1] = wide || g > 255 ? g / 256 : g;
++				colors[4 * j + 2] = wide || b > 255 ? b / 256 : b;
+ 			}
+ 			// let duration = performance.now() - tStart;
+ 			// console.log(`rgb: ${duration.toFixed(1)}ms`);
+diff --git a/source/loading2/decoder.worker.js b/source/loading2/decoder.worker.js
+index e055cfc..f2cf9c8 100644
+--- a/source/loading2/decoder.worker.js
++++ b/source/loading2/decoder.worker.js
+@@ -92,6 +92,8 @@ onmessage = function(event)
+ 			const buff = new ArrayBuffer(numPoints * 4);
+ 			const colors = new Uint8Array(buff);
+ 
++			// 16 bits in the whole cloud, or in none of it: a dark point has small values too.
++			const wide = [pointAttribute.range?.[1]].flat().some((most) => most > 255);
+ 			for (let j = 0; j < numPoints; j++) 
+ 			{
+ 				const pointOffset = j * bytesPerPoint;
+@@ -100,9 +102,9 @@ onmessage = function(event)
+ 				const g = view.getUint16(pointOffset + attributeOffset + 2, true);
+ 				const b = view.getUint16(pointOffset + attributeOffset + 4, true);
+ 
+-				colors[4 * j + 0] = r > 255 ? r / 256 : r;
+-				colors[4 * j + 1] = g > 255 ? g / 256 : g;
+-				colors[4 * j + 2] = b > 255 ? b / 256 : b;
++				colors[4 * j + 0] = wide || r > 255 ? r / 256 : r;
++				colors[4 * j + 1] = wide || g > 255 ? g / 256 : g;
++				colors[4 * j + 2] = wide || b > 255 ? b / 256 : b;
+ 			}
+ 
+ 			attributeBuffers[pointAttribute.name] = {buffer: buff, attribute: pointAttribute};

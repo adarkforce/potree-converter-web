@@ -1,0 +1,12 @@
+# Generated, vendored or copied from elsewhere: not ours to format.
+packages/converter/wasm/
+packages/converter/src/worker/converterMark.ts
+app/vendor/
+app/public/
+/native/
+e2e/fixtures/
+.claude/
+*.md
+package-lock.json
+reports/
+.stryker-tmp/

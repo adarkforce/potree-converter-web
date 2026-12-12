@@ -1,0 +1,67 @@
+{
+  "name": "potree-converter-web",
+  "version": "0.1.0",
+  "description": "Convert LAS and LAZ point clouds to Potree 2 octrees in the browser. PotreeConverter compiled to WebAssembly, multi-threaded and out-of-core.",
+  "type": "module",
+  "license": "BSD-2-Clause",
+  "author": "Antonio Della Fortuna",
+  "homepage": "https://adarkforce.github.io/potree-converter-web/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adarkforce/potree-converter-web.git",
+    "directory": "packages/converter"
+  },
+  "bugs": "https://github.com/adarkforce/potree-converter-web/issues",
+  "sideEffects": [
+    "./dist/worker/converter.worker.js"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./internal/hierarchy": {
+      "types": "./dist/hierarchy.d.ts",
+      "default": "./dist/hierarchy.js"
+    },
+    "./internal/lockedFolders": {
+      "types": "./dist/storage/lockedFolders.d.ts",
+      "default": "./dist/storage/lockedFolders.js"
+    },
+    "./worker": "./dist/worker/converter.worker.js",
+    "./wasm/*": "./wasm/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "wasm",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "keywords": [
+    "potree",
+    "potreeconverter",
+    "lidar",
+    "point-cloud",
+    "las",
+    "laz",
+    "copc",
+    "octree",
+    "webassembly",
+    "wasm",
+    "threejs",
+    "opfs"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build && cp ../../LICENSE ../../THIRD_PARTY_NOTICES.md .",
+    "postpack": "rm LICENSE THIRD_PARTY_NOTICES.md"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

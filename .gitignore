@@ -1,0 +1,21 @@
+node_modules/
+dist/
+build/
+target/
+*.tsbuildinfo
+app/public/wasm/
+app/public/licences.txt
+test-results/
+playwright-report/
+.env*
+.DS_Store
+*.log
+
+# rows of scripts/bench
+walk.jsonl
+thread.jsonl
+compare-work/
+
+# mutation testing (stryker.config.mjs)
+reports/
+.stryker-tmp/

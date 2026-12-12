@@ -1,0 +1,7 @@
+# A one-time reformat with Prettier: git blame skips it.
+a7ffdb34caede369718b0ee75e0e253fab138a11
+
+# Files moved and renamed, with their imports: git blame follows the files across them.
+141a35c0c4e0b2f776de5071b58dfbf586d09862
+9e2dd1194285639439f299d850bc0ca4eca56059
+758ea98196d94a67e8582e0d7e80c797759f59a4
